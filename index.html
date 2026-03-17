@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Node.js Quiz — 50 Preguntas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ░░ PANTALLA DE INICIO ░░ -->
+  <section id="start-screen" class="screen active">
+    <div class="noise"></div>
+    <div class="grid-bg"></div>
+
+    <div class="start-inner">
+      <div class="badge-top">// cuestionario interactivo</div>
+
+      <h1 class="hero-title">
+        <span class="node-word">Node</span>
+        <span class="js-word">.js</span>
+        <br />
+        <span class="quiz-word">QUIZ</span>
+      </h1>
+
+      <p class="hero-sub">50 preguntas · 4 niveles · con explicaciones</p>
+
+      <div class="level-pills">
+        <div class="pill easy">
+          <span class="pip"></span>
+          <span>Fácil</span>
+          <em>1 – 12</em>
+        </div>
+        <div class="pill medium">
+          <span class="pip"></span>
+          <span>Medio</span>
+          <em>13 – 28</em>
+        </div>
+        <div class="pill hard">
+          <span class="pip"></span>
+          <span>Difícil</span>
+          <em>29 – 42</em>
+        </div>
+        <div class="pill expert">
+          <span class="pip"></span>
+          <span>Experto</span>
+          <em>43 – 50</em>
+        </div>
+      </div>
+
+      <button class="btn-start" id="btn-start">
+        Comenzar
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ░░ PANTALLA DE QUIZ ░░ -->
+  <section id="quiz-screen" class="screen">
+    <div class="noise"></div>
+
+    <header class="quiz-header">
+      <div class="hdr-left">
+        <span class="hdr-logo">Node</span>
+        <span class="hdr-sep">/</span>
+        <span class="hdr-count"><strong id="q-num">1</strong><span>/50</span></span>
+      </div>
+      <div class="hdr-bar-wrap">
+        <div class="hdr-bar">
+          <div class="hdr-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <div class="hdr-right">
+        <div class="score-chip">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="score-live">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="quiz-main">
+      <div class="q-card" id="q-card">
+        <div class="q-card-top">
+          <span class="q-index" id="q-index">Pregunta 1</span>
+          <span class="q-badge" id="q-badge">Fácil</span>
+        </div>
+
+        <p class="q-text" id="q-text"></p>
+        <pre class="q-code" id="q-code"></pre>
+
+        <div class="options-grid" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="btn-next" id="btn-next" style="display:none">
+          <span id="btn-next-label">Siguiente</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ░░ PANTALLA DE RESULTADOS ░░ -->
+  <section id="result-screen" class="screen">
+    <div class="noise"></div>
+    <div class="result-inner">
+      <div class="result-top">
+        <p class="result-label">Tu puntaje</p>
+        <div class="result-score" id="final-score"></div>
+        <p class="result-of">de 50 preguntas</p>
+      </div>
+
+      <div class="result-rank-box">
+        <div class="result-rank" id="final-rank"></div>
+        <p class="result-desc" id="final-desc"></p>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat">
+          <div class="stat-val correct-color" id="stat-ok"></div>
+          <div class="stat-key">Correctas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val wrong-color" id="stat-ko"></div>
+          <div class="stat-key">Incorrectas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val accent-color" id="stat-pct"></div>
+          <div class="stat-key">Precisión</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-retry" id="btn-retry">↺ Reintentar</button>
+        <button class="btn-start-again" id="btn-home">Inicio</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="site-footer">
+    <span class="footer-name">Sabina Romero</span>
+    <span class="footer-divider">·</span>
+    <a class="footer-link" href="https://www.linkedin.com/in/sabina-romeror/" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <span class="footer-divider">·</span>
+    <a class="footer-link" href="https://github.com/Sakhura" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
